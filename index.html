@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinancePro - Ứng dụng Tài Chính</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <i class='bx bx-shape-polygon'></i>
+          <span>Finance<span class="highlight">Pro</span></span>
+        </div>
+        <nav class="nav-menu">
+          <a href="#" class="nav-item active" data-target="dashboard">
+            <i class='bx bxs-dashboard'></i>
+            <span>Tổng quan</span>
+          </a>
+          <a href="#" class="nav-item" data-target="transactions">
+            <i class='bx bx-list-ul'></i>
+            <span>Giao dịch</span>
+          </a>
+          <a href="#" class="nav-item" data-target="budget">
+            <i class='bx bx-target-lock'></i>
+            <span>Ngân sách</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-info">
+            <div class="avatar"><i class='bx bx-user'></i></div>
+            <div class="user-details">
+              <span class="user-name">Người dùng</span>
+              <span class="user-status">Bản miễn phí</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+          <div class="greeting">
+            <h1 id="page-title">Tổng quan</h1>
+            <p id="page-subtitle">Kiểm soát dòng tiền của bạn hôm nay</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary btn-glow" id="add-transaction-btn">
+              <i class='bx bx-plus'></i> Thêm giao dịch
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic Container for Views -->
+        <div id="view-container" class="view-container fade-in">
+          <!-- Views will be injected by main.js -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Template for Add Transaction -->
+    <div id="transaction-modal" class="modal">
+      <div class="modal-content glass-effect">
+        <div class="modal-header">
+          <h2>Giao dịch mới</h2>
+          <button class="close-btn" id="close-modal"><i class='bx bx-x'></i></button>
+        </div>
+        <form id="transaction-form">
+          <div class="form-group form-group-type">
+            <div class="type-switch">
+              <input type="radio" name="type" id="type-expense" value="expense" checked>
+              <label for="type-expense" class="radio-label">Khoản Chi</label>
+              
+              <input type="radio" name="type" id="type-income" value="income">
+              <label for="type-income" class="radio-label">Khoản Thu</label>
+            </div>
+          </div>
+          
+          <div class="form-group amount-group">
+            <label for="amount">Số tiền</label>
+            <div class="input-with-icon">
+              <i class='bx bx-money'></i>
+              <input type="number" id="amount" required placeholder="0" min="1" step="any">
+              <span class="currency-label">VND</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Danh mục</label>
+              <div class="select-wrapper">
+                <select id="category" required>
+                  <!-- Dynamically populated -->
+                </select>
+                <i class='bx bx-chevron-down'></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="date">Ngày</label>
+              <input type="date" id="date" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="note">Ghi chú (Tùy chọn)</label>
+            <input type="text" id="note" placeholder="VD: Mực nướng dạo phố...">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-glow">Lưu Giao Dịch</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
