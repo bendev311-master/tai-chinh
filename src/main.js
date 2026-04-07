@@ -1,12 +1,28 @@
 import './style.css';
 import Chart from 'chart.js/auto';
+import { db } from './firebase.js';
+import { collection, onSnapshot, doc, setDoc } from 'firebase/firestore';
 
 // --- STATE MANAGEMENT ---
-let transactions = JSON.parse(localStorage.getItem('finance_transactions')) || [];
+let transactions = [];
 
-function saveTransactions() {
-  localStorage.setItem('finance_transactions', JSON.stringify(transactions));
+function saveTransactions(newTx) {
+  const txRef = doc(db, 'finance_transactions', newTx.id);
+  setDoc(txRef, newTx).catch(err => console.error("Error saving to Firebase:", err));
 }
+
+const colRef = collection(db, 'finance_transactions');
+onSnapshot(colRef, (snapshot) => {
+  transactions = [];
+  snapshot.forEach((docSnap) => {
+    transactions.push(docSnap.data());
+  });
+  // Tự động làm mới giao diện khi có thay đổi dữ liệu
+  const activeNav = document.querySelector('.nav-item.active');
+  if (activeNav) {
+    navigateTo(activeNav.dataset.target);
+  }
+});
 
 function calculateSummary() {
   const income = transactions.filter(t => t.type === 'income').reduce((acc, t) => acc + t.amount, 0);
@@ -341,8 +357,7 @@ function setupEventListeners() {
       timestamp: new Date().toISOString()
     };
 
-    transactions.push(newTx);
-    saveTransactions();
+    saveTransactions(newTx);
     
     // Close modal and refresh current view
     modal.classList.remove('show');
